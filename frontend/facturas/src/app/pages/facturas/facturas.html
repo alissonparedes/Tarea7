@@ -1,0 +1,196 @@
+
+<div class="invisible"> 
+    <h2>Listado de facturas</h2>
+
+    <table class="tabla">
+
+    <thead>
+        <tr>
+        <th>ID</th>
+        <th>Numero de factura</th>
+        <th>Fecha</th>
+        <th>Cliente</th>
+        <th>Subtotal</th>
+        <th>IVA</th>
+        <th>Total</th>
+        <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        <tr *ngFor="let factura of facturas">
+
+        <td>{{ factura.id_factura }}</td>
+        <td>{{ factura.numero_factura }}</td>
+        <td>{{ factura.fecha_emision }}</td>
+        <td>{{ factura.cliente }}</td>
+
+        <td>{{ factura.subtotal | currency:'USD' }}</td>
+        <td>{{ factura.iva | currency:'USD' }}</td>
+        <td>{{ factura.total | currency:'USD' }}</td>
+
+        <td>
+            <button
+            class="btn-pdf"
+            (click)="descargarPDF(factura.id_factura)">
+
+            Descargar PDF
+
+            </button>
+        </td>
+
+        </tr>
+
+    </tbody>
+
+    </table>
+
+</div>
+
+<button type="button" (click)="imprimir()"> Imprimir </button>
+<button type="button" class="btn-pdf" (click)="descargarEjemploAMBAVET()"> Descargar PDF AMBAVET </button>
+
+<div class="factura">
+
+    <table class="encabezado">
+        <tr>
+            <td>
+                <h1>AMBAVET</h1>
+                <strong>Productos veterinarios - ejemplo académico</strong>
+                <p>Dirección: Ambato - Ecuador</p>
+                <p>Venta de productos veterinarios</p>
+                <p>Teléfono: No disponible (ejemplo)</p>
+                <p>Obligado a llevar contabilidad: No aplica (ejemplo)</p>
+            </td>
+
+            <td>
+                <h2>FACTURA</h2>
+                <p><strong>RUC:</strong> 0000000000000</p>
+                <p><strong>Nro:</strong> 001-001-000000001</p>
+                <p><strong>Emisión:</strong> 13/12/2026</p>
+                <p><strong>Ambiente:</strong> PRUEBAS</p>
+                <p><strong>Tipo de emisión:</strong> NORMAL</p>
+            </td>
+        </tr>
+    </table>
+
+    <h3>Datos del cliente</h3>
+
+    <table class="datos-cliente">
+        <tr>
+            <th>Cliente:</th>
+            <td>Cliente de ejemplo</td>
+            <th>Identificación:</th>
+            <td>0000000001</td>
+        </tr>
+        <tr>
+            <th>Dirección:</th>
+            <td>Ambato</td>
+            <th>Teléfono:</th>
+            <td>0900000001</td>
+        </tr>
+        <tr>
+            <th>Correo:</th>
+            <td colspan="3">cliente@ejemplo.com</td>
+        </tr>
+    </table>
+
+    <h3>Detalle de factura</h3>
+
+    <table class="detalle">
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Descripción</th>
+                <th>Cantidad</th>
+                <th>Precio unitario</th>
+                <th>Descuento</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>P001</td>
+                <td>Alimento canino 15 kg</td>
+                <td>5</td>
+                <td>$75.00</td>
+                <td>$0.00</td>
+                <td>$375.00</td>
+            </tr>
+            <tr>
+                <td>P002</td>
+                <td>Antiparasitario veterinario</td>
+                <td>10</td>
+                <td>$18.00</td>
+                <td>$0.00</td>
+                <td>$180.00</td>
+            </tr>
+            <tr>
+                <td>P003</td>
+                <td>Shampoo medicado para mascotas</td>
+                <td>10</td>
+                <td>$15.00</td>
+                <td>$0.00</td>
+                <td>$150.00</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <table class="totales">
+        <tr>
+            <th>Subtotal IVA 13%</th>
+            <td>$705.00</td>
+        </tr>
+        <tr>
+            <th>Subtotal IVA 0%</th>
+            <td>$0.00</td>
+        </tr>
+        <tr>
+            <th>Subtotal sin impuestos</th>
+            <td>$705.00</td>
+        </tr>
+        <tr>
+            <th>Descuento</th>
+            <td>$0.00</td>
+        </tr>
+        <tr>
+            <th>IVA 13%</th>
+            <td>$91.65</td>
+        </tr>
+        <tr>
+            <th>Propina</th>
+            <td>$0.00</td>
+        </tr>
+        <tr class="total">
+            <th>VALOR TOTAL</th>
+            <td>$796.65</td>
+        </tr>
+    </table>
+
+    <h3>Forma de pago</h3>
+
+    <table class="detalle">
+        <thead>
+            <tr>
+                <th>Forma de pago</th>
+                <th>Valor</th>
+                <th>Plazo</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Transferencia bancaria</td>
+                <td>$796.65</td>
+                <td>0 días</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p class="pie">
+        Gracias por su compra.
+        Documento de prueba sin validez tributaria.
+    </p>
+
+</div>
